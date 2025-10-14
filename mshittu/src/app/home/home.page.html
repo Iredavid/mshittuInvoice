@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar class="header">
+    <ion-title class="ion-text-center">
+      <!-- <ion-icon name="cube-outline" slot="start"></ion-icon> -->
+      Lesgilles IT Solutions
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="dashboard-content">
+<div class="main-cont">
+  <ion-button (click)="this.dataService.readData()">read data</ion-button>
+  <ion-grid class="dashboard-grid">
+    <ion-row class="ion-justify-content-center">
+      
+      <!-- Customers -->
+      <ion-col size="12" size-sm="6">
+        <ion-card button class="dashboard-card" routerLink="/customers">
+          <ion-card-content class="ion-text-center">
+            <ion-icon name="people-outline" style="font-size: 3rem;"></ion-icon>
+            <h3>Customers</h3>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <!-- Invoices -->
+      <ion-col size="12" size-sm="6">
+        <ion-card button class="dashboard-card" routerLink="/invoice">
+          <ion-card-content class="ion-text-center">
+            <ion-icon name="document-text-outline" style="font-size: 3rem;"></ion-icon>
+            <h3>Invoices</h3>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="ion-justify-content-center">
+      
+      <!-- Exit -->
+      <ion-col size="12" size-sm="6">
+        <ion-card button class="dashboard-card">
+          <ion-card-content class="ion-text-center">
+            <ion-icon name="exit-outline" style="font-size: 3rem;"></ion-icon>
+            <h3>Exit</h3>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <!-- Settings -->
+      <ion-col size="12" size-sm="6">
+        <ion-card button class="dashboard-card" routerLink="/settings">
+          <ion-card-content class="ion-text-center">
+            <ion-icon name="cog-outline" style="font-size: 3rem;"></ion-icon>
+            <h3>Settings</h3>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</div>
+</ion-content>

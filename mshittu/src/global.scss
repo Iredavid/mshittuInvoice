@@ -1,0 +1,144 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+@import "../node_modules/@fortawesome/fontawesome-free/css/all.min.css";
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+//  @import "../node_modules/@ng-select/ng-select/themes/material.theme.css";
+@import "../node_modules/@ng-select/ng-select/themes/default.theme.css";
+//  @import "../node_modules/@ng-select/ng-select/themes/bootstrap.theme.css";
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+// @import "~@fortawesome/fontawesome-free/css/all.min.css";
+
+
+.add-button {
+  --background: #ffd700 !important;
+  --color: #2c3e50 !important;
+  --border-radius: 8px !important;
+  --padding-start: 12px !important;
+  --padding-end: 16px !important;
+  font-weight: 600 !important;
+  margin-right: 16px !important;
+}
+
+.header {
+  --background: #2c3e50 !important;
+  --border-width: 0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  color: white !important;
+}
+
+.header-title {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.delete-account-alert {
+  --background: #f8f9fa;
+  --color: #495057;
+  
+  .alert-wrapper {
+    --border-radius: 12px;
+    --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --max-width: 320px;
+  }
+
+  .alert-head {
+    padding: 20px 20px 0 20px;
+    text-align: center;
+    
+    h2 {
+      color: #212529;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+  }
+
+  .alert-message {
+    padding: 16px 20px 20px 20px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #6c757d;
+    
+    // Style the bullet points
+    white-space: pre-line;
+  }
+
+  .alert-button-group {
+    padding: 0;
+    
+    .alert-button {
+      margin: 0;
+      height: 48px;
+      font-size: 14px;
+      font-weight: 500;
+      
+      .alert-button-cancel {
+        --background: transparent;
+        --background-hover: #e9ecef;
+        --color: #6c757d;
+        --border-color: #dee2e6;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        margin: 0 8px 12px 12px;
+      }
+      
+      .alert-button-confirm {
+        --background: #dc3545 !important;
+        --background-hover: #c82333 !important;
+        --color: #ffffff;
+        border-radius: 8px;
+        margin: 0 12px 12px 8px;
+      }
+    }
+  }
+}
+
+
+
+/* Black background + custom layout */
+.success-toast {
+  // animation: slideInRight 0.4s cubic-bezier(0.36, 0.66, 0.04, 1);
+  --start:0p;
+  --end:10px;
+  --background: #000; /* black background */
+  --color: #fff;   
+    color: #28a745; 
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --min-height: 50px;
+  margin-top: 60px;
+
+}

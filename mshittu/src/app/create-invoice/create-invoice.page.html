@@ -1,0 +1,173 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header" id="header">
+    <ion-back-button defaultHref="/invoice" slot="start" routerDirection="back"></ion-back-button>
+    <ion-title class="ion-text-center header-title">Create Invoice</ion-title>
+    <!-- Save Button -->
+    <ion-button class="add-button" expand="block" (click)="saveInvoice()" slot="end">
+      @if(isSaving){
+      <ion-spinner name="crescent" *ngIf="isSaving"></ion-spinner>
+      <span>Saving...</span>
+      }
+      @else{
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      <span>Save</span>
+      }
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Invoice Items Section -->
+  <ion-card class="card-header">
+    <div class="cont">
+      <div class="client-info">
+        <div class="client-title-section">
+          <div class="client-name">
+            {{customerData?.name}}
+          </div>
+          <div class="client-details">
+            <div class="client-detail-item add">
+              <ion-icon name="location-outline" class="detail-icon"></ion-icon>
+              <span>{{this.dataService.editAddress(customerData?.address)}}</span>
+            </div>
+            <div class="client-detail-item">
+              <ion-icon name="call-outline" class="detail-icon"></ion-icon>
+              <span>{{customerData?.phone}}</span>
+            </div>
+            <div class="client-detail-item">
+              <ion-icon name="mail-outline" class="detail-icon"></ion-icon>
+              <span>{{customerData?.email}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="date-section">
+          <div class="date-label">Invoice Date:</div>
+          <ion-datetime #datetime class="custom-datetime" color="primary" presentation="date"
+            (ionChange)="updateDate($event)">
+            <ion-buttons slot="buttons">
+              <ion-button color="danger" (click)="datetime.reset()">Reset</ion-button>
+            </ion-buttons>
+          </ion-datetime>
+        </div>
+      </div>
+    </div>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Invoice Items</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-reorder-group [disabled]="false" (ionReorderEnd)="handleReorderEnd($any($event))">
+        @for(item of invoice.items; track item; let i = $index ){
+        <ion-item-group class="item-container">
+          <!-- Item Header with Actions -->
+          <div class="item-header">
+            <ion-reorder slot="start"></ion-reorder>
+            <div class="item-number">Item {{i + 1}}</div>
+            <ion-button color="danger" fill="clear" size="small" (click)="removeItem(i)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+            <div class="line-total">{{calculateLineTotal(item)| currency:'NGN'}}</div>
+          </div>
+
+          <!-- Item Inputs -->
+          <ion-grid class="item-inputs">
+            <ion-row>
+              <ion-col size="6" size-sm="3">
+                <div class="input-item">
+                  <ion-text>S/N:</ion-text>
+                  <ion-input [(ngModel)]="item.sn" [readonly]="true" type="number"></ion-input>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-sm="3">
+                <div class="input-item">
+                  <ion-text>Quantity:</ion-text>
+                  <ion-input [(ngModel)]="item.quantity" type="number"></ion-input>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-sm="3">
+                <div class="input-item">
+                  <ion-text>Unit Price:</ion-text>
+                  <ion-input [(ngModel)]="item.price" type="number"></ion-input>
+                </div>
+              </ion-col>
+              <ion-col size="6" size-sm="3">
+                <div class="input-item">
+                  <ion-text>Discount:</ion-text>
+                  <div class="input-with-suffix">
+                    <ion-input [(ngModel)]="item.discount" type="number"></ion-input>
+                    <span>%</span>
+                  </div>
+                </div>
+              </ion-col>
+            </ion-row>
+
+            <ion-row>
+              <!-- <ion-col size="6" size-sm="2.5">
+                <div class="input-item">
+                  <ion-text>Tax Rate:</ion-text>
+                  <div class="input-with-suffix">
+                    <ion-input [(ngModel)]="item.tax" type="number"></ion-input>
+                    <span>%</span>
+                  </div>
+                </div>
+              </ion-col> -->
+              <ion-col size="12" size-sm="6">
+                <div class="input-item">
+                  <ion-text>Description:</ion-text>
+                  <ion-input [(ngModel)]="item.description"></ion-input>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item-group>
+        }
+      </ion-reorder-group>
+
+      <div class="add-btn-container">
+        <ion-button expand="block" fill="outline" (click)="addItem()">
+          <ion-icon slot="start" name="add-outline"></ion-icon>
+          Add Item
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Invoice Summary -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Invoice Summary</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list lines="none">
+        <ion-item>
+          <ion-label>Subtotal:</ion-label>
+          <ion-text slot="end">{{ Total | currency:'NGN' }}</ion-text>
+        </ion-item>
+        <!-- <ion-item>
+          <ion-label>Total Discount:</ion-label>
+          <ion-text slot="end">{{ TotalDiscount | currency:'NGN' }}</ion-text>
+        </ion-item> -->
+        <ion-item>
+          <ion-label>Tax:</ion-label>
+          <ion-input slot="end" label="%" type="number" [(ngModel)]="tax" class="amountInp"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Grand Total:</strong></ion-label>
+          <ion-text slot="end"><strong>{{ TotalPrice | currency:'NGN' }}</strong></ion-text>
+        </ion-item>
+        <ion-item>
+          <ion-label>Amount Paid:</ion-label>
+          <ion-input slot="end" type="number" [(ngModel)]="amountPaid" class="amountInp"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label>Balance:</ion-label>
+          <ion-text slot="end">{{ Balance | currency:'NGN' }}</ion-text>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

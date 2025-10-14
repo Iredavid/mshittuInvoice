@@ -1,0 +1,117 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="toolbar-header">
+    <ion-back-button class="back-button" defaultHref="/home" slot="start"></ion-back-button>
+    <ion-title class="ion-text-center header-title">Customer Management</ion-title>
+    <ion-button class="add-button" slot="end" (click)="openModal(addCustomerModal)" mode="md">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Add Customer
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="content-wrapper">
+  <!-- Search bar -->
+  <div class="search-container">
+    <ion-searchbar placeholder="Search customers..." animated="true" class="custom-searchbar"></ion-searchbar>
+  </div>
+  
+  <!-- Customer list -->
+  <ion-list class="customer-list">
+    @for (customer of this.dataService.customerData(); track customer){
+    <ion-item lines="none" class="customer-item">
+      <div class="avatar" slot="start">
+        {{ customer.name.charAt(0).toUpperCase() }}
+      </div>
+      <ion-label class="customer-info">
+        <h2 class="customer-name">{{ customer.name }}</h2>
+        <p class="customer-detail">{{ customer.email }}</p>
+        <p class="customer-detail">{{ customer.phone }}</p>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button fill="clear" color="medium">
+          <!-- <ion-icon name="ellipsis-vertical"></ion-icon> -->
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+    } @empty {
+    <div class="empty-state">
+      <ion-icon name="people-outline" class="empty-icon"></ion-icon>
+      <h3>No customers yet</h3>
+      <p>Add your first customer to get started</p>
+    </div>
+    }
+  </ion-list>
+
+  <!-- Add Customer Modal -->
+  <ion-modal #addCustomerModal class="custom-modal">
+    <ng-template>
+      <ion-header class="modal-header">
+        <ion-toolbar>
+          <ion-title>Add New Customer</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeModal(addCustomerModal)" fill="clear">
+              <ion-icon name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding modal-content">
+        <div class="modal-container">
+          <form [formGroup]="customerForm" (ngSubmit)="addCustomer(addCustomerModal)">
+            <div class="form-container">
+              
+              <!-- Name -->
+              <div class="form-field">
+                <ion-label position="stacked">Full Name <span class="required">*</span></ion-label>
+                <ion-input formControlName="name" placeholder="Enter customer's full name" class="form-input"></ion-input>
+                @if(customerForm.get('name')?.touched && customerForm.get('name')?.hasError('required')){
+                <div class="validation-error">Name is required</div>
+                }
+              </div>
+
+              <!-- Address -->
+              <div class="form-field">
+                <ion-label position="stacked">Address <span class="required">*</span></ion-label>
+                <ion-input formControlName="address" placeholder="Enter customer's address" class="form-input"></ion-input>
+                @if(customerForm.get('address')?.touched && customerForm.get('address')?.hasError('required')){
+                <div class="validation-error">Address is required</div>
+                }
+              </div>
+
+              <!-- Email -->
+              <div class="form-field">
+                <ion-label position="stacked">Email <span class="required">*</span></ion-label>
+                <ion-input type="email" formControlName="email" placeholder="Enter customer's email" class="form-input"></ion-input>
+                @if(customerForm.get('email')?.touched && customerForm.get('email')?.invalid){
+                <div class="validation-error">Please enter a valid email address</div>
+                }
+              </div>
+
+              <!-- Phone -->
+              <div class="form-field">
+                <ion-label position="stacked">Phone Number <span class="required">*</span></ion-label>
+                <ion-input type="tel" formControlName="phone" placeholder="Enter customer's phone number" class="form-input"></ion-input>
+                @if(customerForm.get('phone')?.touched && customerForm.get('phone')?.hasError('required')){
+                <div class="validation-error">Phone number is required</div>
+                }
+              </div>
+
+            </div>
+            
+            <!-- Submit Button -->
+            <ion-button expand="block" type="submit" class="submit-button" [disabled]="customerForm.invalid">
+              @if(isSaving){
+              <ion-spinner name="crescent"></ion-spinner>
+              <span>Saving...</span>
+              }
+              @else{
+              Add Customer
+            }
+            </ion-button>
+          </form>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

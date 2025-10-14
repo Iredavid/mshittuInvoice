@@ -1,0 +1,158 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="toolbar-header">
+    <ion-back-button defaultHref="/home" slot="start" class="back-button" mode="md"></ion-back-button>
+    <ion-title class="ion-text-center header-title">Invoice Management</ion-title>
+    <ion-buttons slot="end" mode="md">
+      <ion-button (click)="openModal(createModal)" class="add-button">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        <ion-label>New Invoice</ion-label>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="content-wrapper">
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <ion-card class="summary-card">
+      <ion-card-header>
+        <ion-card-title>{{this.dataService.invoiceData().length}}</ion-card-title>
+        <ion-card-subtitle>Total Invoices</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-card class="summary-card">
+      <ion-card-header>
+        <ion-card-title>{{getPaidInvoicesCount()}}</ion-card-title>
+        <ion-card-subtitle>Paid Invoices</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-card class="summary-card">
+      <ion-card-header>
+        <ion-card-title>{{getPendingInvoicesCount()}}</ion-card-title>
+        <ion-card-subtitle>Pending Invoices</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+  </div>
+
+  <!-- Invoice Table -->
+  <ion-card class="table-card">
+    <ion-card-header class="card-header">
+      <ion-card-title>Invoices</ion-card-title>
+      <ion-searchbar mode="ios" placeholder="Search" debounce="3000" (ionInput)="onSearchInput($event)">
+      </ion-searchbar>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-grid class="invoice-table" fixed="true">
+        <!-- Table Header -->
+        <ion-row class="table-header">
+          <ion-col size="0.8">S/N</ion-col>
+          <ion-col size="1.7">Date</ion-col>
+          <ion-col size="1.5">Invoice #</ion-col>
+          <ion-col size="1.7">Client</ion-col>
+          <ion-col size="1.7">Amount</ion-col>
+          <ion-col size="1.7">Amount Paid</ion-col>
+          <ion-col size="1.7">Balance</ion-col>
+          <ion-col size="1.2" class="act">Actions</ion-col>
+        </ion-row>
+
+        <!-- Table Rows -->
+        @for(invoice of this.dataService.invoiceData(); track invoice){
+        <ion-row class="table-row">
+          <ion-col size="0.8">{{$index + 1}}</ion-col>
+          <ion-col size="1.7">{{invoiceToDate(invoice.date) | date:'dd/MM/yyyy'}}</ion-col>
+          <ion-col size="1.5" class="invoice-number">{{invoice.invoiceNumber}}</ion-col>
+          <ion-col size="1.7">{{invoice.customerName}}</ion-col>
+          <ion-col size="1.7">
+            {{invoice.totalPrice | number:'1.2-2'}}
+          </ion-col>
+          <ion-col size="1.7">
+            {{invoice.paid | number:'1.2-2'}}
+          </ion-col>
+
+          <ion-col size="1.7">
+            @if(invoice.balance){
+            {{invoice.balance | number:'1.2-2'}}
+            }
+            @else{
+            <ion-badge color="success" class="status-badge">
+              Paid
+            </ion-badge>
+            }
+          </ion-col>
+          <ion-col size="1.2">
+            <!-- <ion-button fill="clear" size="small"  class="action-button"  title="Edit"  (click)="this.goToEdit(invoice.id)"
+              color="warning">
+              <ion-icon name="create-outline" size="small"></ion-icon>
+            </ion-button> -->
+            <ion-button fill="clear" size="small" (click)="this.dataService.generatePDF(invoice)" class="action-button" title="PDF">
+              <ion-icon name="print-outline" size="small"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" size="small" (click)="this.confirmDelete(invoice.id)" title="Delete"
+              class="action-button delete-button">
+              <ion-icon name="trash-outline" size="small"></ion-icon>
+            </ion-button>
+          </ion-col>
+        </ion-row>
+        }
+        <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+          <ion-infinite-scroll-content></ion-infinite-scroll-content>
+        </ion-infinite-scroll>
+
+        <!-- Empty State -->
+        @if(this.dataService.invoiceData().length === 0){
+        <ion-row class="empty-state">
+          <ion-col size="12">
+            <div class="empty-content">
+              <ion-icon name="document-text-outline" size="large"></ion-icon>
+              <h3>No Invoices Yet</h3>
+              <p>Create your first invoice to get started</p>
+              <ion-button (click)="openModal(createModal)" class="primary-button">
+                Create Invoice
+              </ion-button>
+            </div>
+          </ion-col>
+        </ion-row>
+        }
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Create Invoice Modal -->
+  <ion-modal #createModal>
+    <ng-template>
+      <ion-header>
+        <ion-toolbar class="header">
+          <ion-title>Select Customer</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeModal(createModal)" fill="clear">
+              <ion-icon name="close-outline" color="light"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div class="modal-content">
+          <ng-select class="select-item" [items]="this.dataService.customerData()" bindLabel="name" bindValue="id" [(ngModel)]="customerSelected" placeholder="Search customer">
+          </ng-select>
+          <div class="modal-actions">
+            <!-- <ion-button (click)="closeModal(createModal)" fill="outline" class="secondary-button">Cancel</ion-button> -->
+            <ion-button (click)="goToCreate(createModal)" [disabled]="!customerSelected" class="secondary-button">Create
+              Invoice</ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- loading-overlay.component.html -->
+   @if(this.dataService.isGenerating){
+<div class="loading-overlay" >
+  <div class="pdf-loader">
+    <ion-icon name="document-text-outline" color="medium"></ion-icon>
+  </div>
+</div>
+   }
+</ion-content>

@@ -1,0 +1,58 @@
+
+.dashboard-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dashboard-grid {
+  max-width: 600px; /* keeps grid centered and not too wide */
+  margin: auto;
+  --ion-grid-column-padding: 3%;
+  --ion-grid-row-padding: 3%;
+}
+.main-cont{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dashboard-card {
+  min-width: 150px;
+  background: #2c3e50;
+  color:  #4c51bf;
+  border-radius: 20px;
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  aspect-ratio: 1 / 1; /* keeps them square */
+
+}
+
+.dashboard-card:hover {
+  transform: scale(1.05);
+}
+
+ion-card h3 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color:  white;
+}
+@media(max-width: 576px) {
+  .dashboard-card{
+    aspect-ratio: unset;
+    height: 100%;
+
+  }
+  .dashboard-grid{
+  // height: 100%;
+  }
+  ion-row{
+    height: 50%;
+  }
+  ion-col{
+  }
+}

@@ -1,0 +1,98 @@
+<ion-header>
+  <ion-toolbar class="header">
+    <ion-buttons slot="start">
+      <ion-back-button default-href="/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center header-title">Company Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+  <div class="container">
+    
+    <div class="content">
+      <h2 class="section-title">
+        Company Information
+      </h2>
+      <div class="company-det">
+        
+        <div class="form-section">
+          
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="companyName">Company Name</label>
+              <ion-input id="companyName" placeholder="Enter company name" fill="outline" [(ngModel)]="companyData.name">
+              </ion-input>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <ion-input id="phone" type="tel" placeholder="Enter phone number" fill="outline" [(ngModel)]="companyData.phone">
+              </ion-input>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <ion-input id="email" type="email" placeholder="Enter email address" fill="outline" [(ngModel)]="companyData.email">
+              </ion-input>
+            </div>
+
+            <div class="form-group">
+              <label for="website">Website</label>
+              <ion-input id="website" type="url" placeholder="Enter website URL" fill="outline" [(ngModel)]="companyData.website">
+              </ion-input>
+            </div>
+
+            <div class="form-group full-width">
+              <h4>Account Details</h4>
+            </div>
+
+
+            <div class="form-group full-width">
+              <label for="address">Account Name</label>
+              <ion-input id="address" type="text" placeholder="Enter account name" fill="outline" [(ngModel)]="companyData.acctName">
+              </ion-input>
+            </div>
+
+            <div class="form-group">
+              <label for="bankName">Bank</label>
+              <ion-input id="bankName" type="text" placeholder="Bank name" fill="outline" [(ngModel)]="companyData.bankName">
+              </ion-input>
+            </div>
+
+            <div class="form-group">
+              <label for="acctNumber">Account Number</label>
+              <ion-input id="acctNumber" placeholder="Fill account number" fill="outline" [(ngModel)]="companyData.acctNumber">
+              </ion-input>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="businessAddress">Business Address</label>
+              <ion-textarea id="businessAddress" rows="3" placeholder="Enter full business address" fill="outline" [(ngModel)]="companyData.address">
+              </ion-textarea>
+            </div>
+          </div>
+        </div>
+        
+        <div class="com-logo">
+          <div class="logo-upload" (click)="triggerFileInput()" [class]="companyData.Img ? 'newImg' : '' ">
+            <div class="logo-preview">
+              <img [src]="companyData.Img ? companyData.Img : selectedImage" alt="Logo preview" [class]="companyData.Img ? 'newImg' : '' " >
+            </div>
+          </div>
+          <input type="file" id="hiddenFileInput" (change)="handleImageUpload($event)" accept="image/*"
+          style="display: none;">
+          <h2 class="log">
+            Company Logo
+          </h2>
+        </div>
+      </div>
+      <ion-button class="add-button save-button" (click)="saveCompanyDetails(companyData)">
+        @if(isSaving){
+          <ion-spinner name="crescent" color="light" style="margin-right: 5px;"></ion-spinner>
+          <span>Saving Company Details...</span>
+          }
+          @else{
+          <span>Save Company Details</span>
+          }
+      </ion-button>
+    </div>
+  </div>
